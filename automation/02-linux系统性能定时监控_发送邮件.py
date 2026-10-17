@@ -1,8 +1,16 @@
 # 导入psutil
 # 循环，每隔一段时间进行一次
+import os
+
 import psutil
 import yagmail
 import datetime
+
+# ⚠️ 安全说明：授权码已从源码中移除，改读环境变量
+MAIL_USER = os.environ.get("MAIL_USER")
+MAIL_AUTH_CODE = os.environ.get("MAIL_AUTH_CODE")
+MAIL_HOST = os.environ.get("MAIL_HOST", "smtp.163.com")
+MAIL_TO = os.environ.get("MAIL_TO")
 
 
 
@@ -36,6 +44,9 @@ def linux_monitor(time):
     print(log_str)
 
     # 7、保存监控信息到日志文件
+    #    注：原版没写 encoding，Windows 下默认 GBK，在 Linux 读会乱码
+    #        （见 automation/log-sample.txt 和 docs/09-踩坑与复盘.md）
+    #        重构版 03-系统监控告警_重构版.py 已修复
     f = open("log.txt", "a")
     f.write(log_str + "\n\n")
     f.close()
@@ -43,9 +54,9 @@ def linux_monitor(time):
     # cpu 操作80%发送
     if cpu_per > 5 or memory_info.percent > 90:
         # 发送邮件
-        obj = yagmail.SMTP(user="15100180383@163.com", password="YQL5SA2MGWvXAEss", host="smtp.163.com")
+        obj = yagmail.SMTP(user=MAIL_USER, password=MAIL_AUTH_CODE, host=MAIL_HOST)
         # 发送邮件
-        obj.send('fuyoubuyou@outlook.com', 'subject', log_str)
+        obj.send(MAIL_TO, 'subject', log_str)
 
 
 # main() 启动定时监控

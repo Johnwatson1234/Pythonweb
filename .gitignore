@@ -1,0 +1,56 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---- 虚拟环境 ----
+venv/
+.venv/
+env/
+ENV/
+
+# ---- 测试 / 覆盖率 ----
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# ---- IDE / 编辑器 ----
+.idea/
+.vscode/
+*.swp
+tempCodeRunnerFile.py
+
+# ---- 本地配置与密钥（重要！）----
+.env
+.env.*
+*.local
+config.local.py
+secrets.py
+
+# ---- 运行产物 ----
+*.log
+!automation/log-sample.txt
+automation/log.txt
+automation/monitor.log
+data/*.db
+data/*.sqlite3
+
+# ---- 第三方二进制工具（体积大，不入库）----
+netassist/
+netassist.zip
+tools/*.exe
+tools/*.zip
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db
